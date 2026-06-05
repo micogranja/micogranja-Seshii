@@ -1,0 +1,141 @@
+/* ============================================================
+   Micogranja Seshi – Main Stylesheet
+   Estilo: formal, elegante, moderno, inspirado en ciencia/naturaleza
+   ============================================================ */
+
+:root {
+    --seshi-green-dark:  #2d5016;
+    --seshi-green:       #3a7d44;
+    --seshi-green-light: #69b578;
+    --seshi-earth:       #8b6914;
+    --seshi-earth-light: #c9a96e;
+    --seshi-cream:       #f5f1e8;
+    --seshi-white:       #ffffff;
+    --seshi-gray:        #6c757d;
+    --seshi-dark:        #1a1a2e;
+    --font-heading:      'Playfair Display', Georgia, serif;
+    --font-body:         'Inter', -apple-system, sans-serif;
+}
+
+/* Bootstrap overrides */
+.bg-primary   { background-color: var(--seshi-green-dark) !important; }
+.btn-primary  { background-color: var(--seshi-green); border-color: var(--seshi-green); }
+.btn-primary:hover { background-color: var(--seshi-green-dark); border-color: var(--seshi-green-dark); }
+.btn-outline-primary { color: var(--seshi-green); border-color: var(--seshi-green); }
+.btn-outline-primary:hover { background-color: var(--seshi-green); border-color: var(--seshi-green); color:#fff; }
+.text-primary { color: var(--seshi-green) !important; }
+a { color: var(--seshi-green); }
+a:hover { color: var(--seshi-green-dark); }
+
+body {
+    font-family: var(--font-body);
+    color: var(--seshi-dark);
+    background-color: var(--seshi-cream);
+}
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+/* Navbar */
+.navbar { box-shadow: 0 2px 12px rgba(0,0,0,.15); }
+.navbar-brand { font-family: var(--font-heading); font-size: 1.3rem; }
+.navbar .nav-link { font-weight: 500; letter-spacing: .02em; transition: opacity .2s; }
+.navbar .nav-link:hover { opacity: .85; }
+
+/* Hero */
+.hero-section {
+    background: linear-gradient(135deg, var(--seshi-green-dark) 0%, var(--seshi-green) 50%, var(--seshi-green-light) 100%);
+    color: #fff; padding: 5rem 0; position: relative; overflow: hidden;
+}
+.hero-section::after {
+    content: ''; position: absolute; top:0;right:0;bottom:0;left:0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-section .container { position: relative; z-index: 1; }
+
+/* Cards */
+.card {
+    border: none; border-radius: .75rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    transition: transform .2s, box-shadow .2s;
+    background: #fff;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+.card-img-top { border-radius: .75rem .75rem 0 0; height: 220px; object-fit: cover; }
+
+/* Section headers */
+.section-title {
+    font-family: var(--font-heading); color: var(--seshi-green-dark);
+    margin-bottom: 1.5rem; position: relative; display: inline-block;
+}
+.section-title::after {
+    content: ''; position: absolute; bottom: -8px; left: 0;
+    width: 60px; height: 3px; background: var(--seshi-earth); border-radius: 2px;
+}
+
+/* Page header */
+.page-header {
+    background: linear-gradient(135deg, var(--seshi-green-dark), var(--seshi-green));
+    color: #fff; padding: 3rem 0; margin-bottom: 2rem;
+}
+
+/* Feature icons */
+.feature-icon {
+    width: 64px; height: 64px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; background: var(--seshi-green-light); color: #fff; margin-bottom: 1rem;
+}
+
+/* Badges */
+.badge.bg-earth { background-color: var(--seshi-earth) !important; }
+.badge.bg-green { background-color: var(--seshi-green) !important; }
+
+/* Footer */
+footer { background-color: var(--seshi-dark) !important; }
+footer a:hover { color: var(--seshi-green-light) !important; }
+
+/* Utilities */
+.bg-cream { background-color: var(--seshi-cream); }
+.text-earth { color: var(--seshi-earth); }
+
+/* Forms */
+.form-control:focus, .form-select:focus {
+    border-color: var(--seshi-green);
+    box-shadow: 0 0 0 .2rem rgba(58,125,68,.25);
+}
+
+/* Pagination */
+.page-link { color: var(--seshi-green); }
+.page-item.active .page-link { background-color: var(--seshi-green); border-color: var(--seshi-green); }
+
+/* Product price */
+.product-price { font-size: 1.3rem; font-weight: 700; color: var(--seshi-green-dark); }
+
+/* Difficulty badges */
+.difficulty-beginner     { background-color: var(--seshi-green-light) !important; }
+.difficulty-intermediate { background-color: var(--seshi-earth) !important; }
+.difficulty-advanced     { background-color: #c0392b !important; }
+
+/* Image placeholders */
+.img-placeholder {
+    background: linear-gradient(135deg, var(--seshi-green-light), var(--seshi-green));
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem; min-height: 220px; border-radius: .75rem .75rem 0 0;
+}
+
+/* Loading spinner */
+.loading-spinner {
+    display: flex; justify-content: center; align-items: center;
+    min-height: 300px;
+}
+
+/* Toast success/error */
+.toast-success { background-color: #d4edda; color: #155724; }
+.toast-error   { background-color: #f8d7da; color: #721c24; }
+
+@media (max-width: 768px) {
+    .hero-section { padding: 3rem 0; }
+    .hero-section h1 { font-size: 1.8rem; }
+    .page-header { padding: 2rem 0; }
+}

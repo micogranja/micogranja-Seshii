@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ guide.title }} – Micogranja Seshi{% endblock %}
+{% block meta_description %}{{ guide.summary|truncatewords:30 }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2">
+                <li class="breadcrumb-item"><a href="{% url 'cultivation:guide_list' %}" class="text-light">{% trans "Cultivo" %}</a></li>
+                <li class="breadcrumb-item active text-light">{{ guide.title|truncatewords:5 }}</li>
+            </ol>
+        </nav>
+        <h1>{{ guide.title }}</h1>
+        <div class="mt-2">
+            {% if guide.method %}<span class="badge bg-earth me-2">{{ guide.method.name }}</span>{% endif %}
+            <span class="badge difficulty-{{ guide.difficulty }}">{{ guide.get_difficulty_display }}</span>
+        </div>
+    </div>
+</div>
+
+<div class="container py-4">
+    <div class="row">
+        <div class="col-lg-8">
+            {% if guide.image %}
+            <img src="{{ guide.image.url }}" class="img-fluid rounded mb-4" alt="{{ guide.title }}">
+            {% endif %}
+            <div class="card p-4 mb-4">
+                <h4 class="text-primary">{% trans "Resumen" %}</h4>
+                <p class="lead">{{ guide.summary }}</p>
+            </div>
+            <div class="card p-4">
+                {{ guide.content|linebreaks }}
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card p-3 mb-3">
+                <h6 class="text-primary"><i class="bi bi-person me-2"></i>{% trans "Autor" %}</h6>
+                <p class="mb-0">{{ guide.author.get_full_name|default:guide.author.username }}</p>
+            </div>
+            <div class="card p-3">
+                <h6 class="text-primary"><i class="bi bi-calendar me-2"></i>{% trans "Publicado" %}</h6>
+                <p class="mb-0">{{ guide.created_at|date:"d/m/Y" }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

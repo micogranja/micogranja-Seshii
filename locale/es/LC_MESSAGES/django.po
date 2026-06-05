@@ -1,0 +1,2 @@
+# SESHI - Spanish translations (base language)
+# This file serves as reference. Django uses Spanish as default.

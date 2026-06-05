@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load i18n crispy_forms_tags %}
+
+{% block title %}{% trans "Mi perfil" %} – Micogranja Seshi{% endblock %}
+
+{% block content %}
+<div class="page-header text-center">
+    <div class="container">
+        <h1>{% trans "Mi perfil" %}</h1>
+    </div>
+</div>
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card p-4">
+                <div class="text-center mb-4">
+                    {% if user.avatar %}
+                    <img src="{{ user.avatar.url }}" class="rounded-circle" width="120" height="120" alt="{{ user.username }}" style="object-fit:cover;">
+                    {% else %}
+                    <div class="feature-icon mx-auto" style="width:120px;height:120px;font-size:3rem;">
+                        <i class="bi bi-person"></i>
+                    </div>
+                    {% endif %}
+                    <h4 class="mt-3">{{ user.get_full_name|default:user.username }}</h4>
+                    <span class="badge bg-green">{{ user.get_role_display }}</span>
+                </div>
+                <form method="post" enctype="multipart/form-data" novalidate>
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <button type="submit" class="btn btn-primary mt-3">{% trans "Guardar cambios" %}</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

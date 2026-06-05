@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Guías de Cultivo" %} – Micogranja Seshi{% endblock %}
+
+{% block content %}
+<div class="page-header text-center">
+    <div class="container">
+        <h1>{% trans "Guías de Cultivo" %}</h1>
+        <p class="lead">{% trans "Técnicas, métodos y procesos para el cultivo de hongos" %}</p>
+    </div>
+</div>
+
+<div class="container py-4">
+    <!-- Filters -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{% url 'cultivation:guide_list' %}" class="btn btn-outline-primary btn-sm">{% trans "Todos" %}</a>
+                {% for method in methods %}
+                <a href="?method={{ method.slug }}" class="btn btn-outline-primary btn-sm">{{ method.name }}</a>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="col-md-4 text-end">
+            <div class="btn-group btn-group-sm">
+                <a href="?difficulty=beginner" class="btn btn-outline-success">{% trans "Principiante" %}</a>
+                <a href="?difficulty=intermediate" class="btn btn-outline-warning">{% trans "Intermedio" %}</a>
+                <a href="?difficulty=advanced" class="btn btn-outline-danger">{% trans "Avanzado" %}</a>
+            </div>
+        </div>
+    </div>
+
+    {% if guides %}
+    <div class="row g-4">
+        {% for guide in guides %}
+        <div class="col-md-4">
+            <div class="card h-100">
+                {% if guide.image %}
+                <img src="{{ guide.image.url }}" class="card-img-top" alt="{{ guide.title }}">
+                {% else %}
+                <div class="img-placeholder"><i class="bi bi-tree"></i></div>
+                {% endif %}
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        {% if guide.method %}
+                        <span class="badge bg-earth">{{ guide.method.name }}</span>
+                        {% endif %}
+                        <span class="badge difficulty-{{ guide.difficulty }}">{{ guide.get_difficulty_display }}</span>
+                    </div>
+                    <h5 class="card-title">{{ guide.title }}</h5>
+                    <p class="card-text text-muted small">{{ guide.summary|truncatewords:20 }}</p>
+                    <small class="text-muted"><i class="bi bi-person me-1"></i>{{ guide.author }}</small>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a href="{% url 'cultivation:guide_detail' guide.slug %}" class="btn btn-primary btn-sm w-100">
+                        {% trans "Leer guía" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% include "includes/pagination.html" %}
+    {% else %}
+    <div class="text-center py-5">
+        <i class="bi bi-tree display-1 text-muted"></i>
+        <p class="mt-3 text-muted">{% trans "No hay guías disponibles." %}</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

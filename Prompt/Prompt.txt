@@ -1,0 +1,189 @@
+Actúa como un equipo experto en desarrollo de aplicaciones web enfocado en crear software limpio, escalable y fácil de mantener.
+
+Debes diseñar y desarrollar un sistema web completo para la empresa:
+
+## 🏢 Micogranja Seshi
+Empresa dedicada a la investigación, cultivo y criadero de hongos comestibles y medicinales.
+
+---
+
+# 🎯 OBJETIVO DEL SISTEMA
+Crear una plataforma web profesional que:
+- Sea utilizada principalmente por investigadores y académicos.
+- Permita la venta de productos relacionados con micología.
+- Difunda estudios, artículos y guías científicas sobre hongos.
+- Sea fácil de mantener, modular y bien documentada.
+
+---
+
+# 🧠 TECNOLOGÍA (OBLIGATORIO – FÁCIL MANTENIMIENTO)
+El sistema debe desarrollarse usando tecnologías simples, robustas y mantenibles:
+
+- Backend: **Python con Django (recomendado)** o Node.js con Express
+- Frontend: HTML, CSS, JavaScript + framework sencillo (React o plantillas Django)
+- Base de datos: SQLite (desarrollo) y PostgreSQL (producción)
+- Arquitectura: MVC o MTV (según framework)
+
+Priorizar:
+- Código claro
+- Bajo acoplamiento
+- Alta legibilidad
+- Fácil mantenimiento
+
+---
+
+# 🎨 DISEÑO UI/UX
+- Estilo formal, elegante, moderno y fresco
+- Inspirado en ciencia y naturaleza
+- Colores: verdes, tonos tierra, blanco
+- Tipografía profesional
+- Diseño responsive
+- Navegación intuitiva para investigadores
+
+---
+
+# 🌐 MULTILENGUAJE
+El sistema debe soportar:
+- Español (principal)
+- Inglés
+
+Incluye:
+- Selector de idioma visible
+- Traducción de:
+  - Interfaz
+  - Contenido
+  - Productos
+  - Mensajes de error
+- Implementación con sistema i18n
+
+---
+
+# 🧩 MÓDULOS DEL SISTEMA
+
+## 🏠 Inicio
+- Presentación de la empresa
+- Imagen o banner atractivo
+- Accesos rápidos
+
+## 🔬 Investigación
+- Publicación de estudios científicos
+- Proyectos
+- Perfiles de investigadores
+- Descarga de documentos
+
+## 🛒 Tienda
+Venta de:
+- Micelio
+- Kits de cultivo
+- Hongos cosechados
+
+Funcionalidades:
+- Carrito de compras
+- Gestión de inventario
+- Detalles del producto
+- Compra simulada o real
+
+## 🌿 Cultivo
+- Guías técnicas
+- Métodos y procesos
+- Información especializada
+
+## 📚 Artículos y guías
+- Blog científico
+- Categorías y etiquetas
+- Publicaciones
+- Buscador interno
+
+## 👤 Usuarios
+Roles:
+- Administrador
+- Investigador
+- Cliente
+
+Funciones:
+- Registro/login
+- Gestión de perfiles
+
+## 📞 Contacto
+- Formulario
+- Información de la empresa
+
+---
+
+# ⚠️ MANEJO DE ERRORES
+El sistema debe implementar mensajes claros y amigables:
+
+## ✔ Para usuarios:
+- "Ocurrió un error, intenta nuevamente"
+- "El producto no está disponible"
+- "Verifica los datos ingresados"
+
+## ✔ Para sistema:
+- Logs internos de errores
+- Validaciones en frontend y backend
+- Manejo de excepciones
+
+---
+
+# 📁 DOCUMENTACIÓN (OBLIGATORIA)
+
+Crear la estructura:
+
+📂 /documentacion
+
+Con los siguientes archivos:
+
+## 1. Requerimientos
+- Funcionales
+- No funcionales
+
+## 2. Especificación de requerimientos (SRS)
+- Casos de uso
+- Historias de usuario
+- Diagramas UML
+
+## 3. Diseño del software
+- Arquitectura
+- Diagramas
+- Base de datos
+
+## 4. Código fuente
+- Organizado
+- Comentado
+- Buenas prácticas
+
+## 5. Documentación del usuario
+- Manual de uso
+- Guía paso a paso
+
+---
+
+# ⚙️ REQUISITOS TÉCNICOS
+- Código modular y limpio
+- Uso de buenas prácticas
+- Seguridad básica (login, validación de datos)
+- Escalabilidad
+- SEO básico
+
+---
+
+# 🚀 ENTREGABLES
+El sistema debe incluir:
+1. Código funcional completo
+2. Estructura de carpetas clara
+3. Documentación completa en /documentacion
+4. Interfaz en dos idiomas operativa
+5. Sistema de ventas funcionando
+6. Manejo de errores implementado
+
+---
+
+# 📌 INSTRUCCIÓN FINAL
+Genera:
+- Arquitectura del sistema
+- Estructura del proyecto
+- Código base funcional
+- Ejemplo de cada módulo
+- Documentación completa
+
+Prioriza claridad, mantenibilidad, y calidad profesional.

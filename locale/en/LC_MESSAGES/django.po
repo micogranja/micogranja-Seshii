@@ -1,0 +1,453 @@
+# SESHI - English Translation
+# Copyright (C) 2024 Micogranja Seshi
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "Inicio"
+msgstr "Home"
+
+msgid "Investigación"
+msgstr "Research"
+
+msgid "Tienda"
+msgstr "Shop"
+
+msgid "Cultivo"
+msgstr "Cultivation"
+
+msgid "Artículos"
+msgstr "Articles"
+
+msgid "Contacto"
+msgstr "Contact"
+
+msgid "Ingresar"
+msgstr "Log in"
+
+msgid "Registrarse"
+msgstr "Sign up"
+
+msgid "Cerrar sesión"
+msgstr "Log out"
+
+msgid "Mi perfil"
+msgstr "My profile"
+
+msgid "Mis órdenes"
+msgstr "My orders"
+
+msgid "Investigación, cultivo y comercialización de hongos comestibles y medicinales. Ciencia y naturaleza al servicio de tu bienestar."
+msgstr "Research, cultivation and commercialization of edible and medicinal mushrooms. Science and nature at the service of your well-being."
+
+msgid "Explorar investigación"
+msgstr "Explore research"
+
+msgid "Ver tienda"
+msgstr "View shop"
+
+msgid "Estudios científicos sobre micología."
+msgstr "Scientific studies on mycology."
+
+msgid "Micelio, kits de cultivo y hongos cosechados."
+msgstr "Mycelium, growing kits and harvested mushrooms."
+
+msgid "Guías técnicas y métodos de cultivo."
+msgstr "Technical guides and cultivation methods."
+
+msgid "Blog científico y publicaciones."
+msgstr "Scientific blog and publications."
+
+msgid "Ver más"
+msgstr "See more"
+
+msgid "Comprar"
+msgstr "Buy"
+
+msgid "Aprender"
+msgstr "Learn"
+
+msgid "Leer"
+msgstr "Read"
+
+msgid "Últimas investigaciones"
+msgstr "Latest research"
+
+msgid "Leer estudio"
+msgstr "Read study"
+
+msgid "Productos destacados"
+msgstr "Featured products"
+
+msgid "Ver producto"
+msgstr "View product"
+
+msgid "Últimos artículos"
+msgstr "Latest articles"
+
+msgid "Leer artículo"
+msgstr "Read article"
+
+msgid "Sobre Nosotros"
+msgstr "About Us"
+
+msgid "Conoce nuestra historia y misión"
+msgstr "Learn about our history and mission"
+
+msgid "Somos una empresa dedicada a la investigación, cultivo y criadero de hongos comestibles y medicinales. Nuestro objetivo es conectar la ciencia con la naturaleza para ofrecer productos de la más alta calidad."
+msgstr "We are a company dedicated to the research, cultivation and breeding of edible and medicinal mushrooms. Our goal is to connect science with nature to offer the highest quality products."
+
+msgid "Trabajamos de la mano con investigadores y académicos para difundir el conocimiento micológico y ofrecer soluciones innovadoras basadas en hongos."
+msgstr "We work hand in hand with researchers and academics to spread mycological knowledge and offer innovative mushroom-based solutions."
+
+msgid "Misión"
+msgstr "Mission"
+
+msgid "Visión"
+msgstr "Vision"
+
+msgid "Valores"
+msgstr "Values"
+
+msgid "Investigar, cultivar y comercializar hongos de alta calidad, promoviendo el conocimiento científico y el respeto por la naturaleza."
+msgstr "Research, cultivate and commercialize high-quality mushrooms, promoting scientific knowledge and respect for nature."
+
+msgid "Ser referentes en investigación micológica y producción sustentable de hongos en América Latina."
+msgstr "To be leaders in mycological research and sustainable mushroom production in Latin America."
+
+msgid "Ciencia, sustentabilidad, calidad, innovación y responsabilidad social."
+msgstr "Science, sustainability, quality, innovation and social responsibility."
+
+msgid "Crear cuenta"
+msgstr "Create account"
+
+msgid "¿Ya tienes cuenta?"
+msgstr "Already have an account?"
+
+msgid "Iniciar sesión"
+msgstr "Log in"
+
+msgid "¿No tienes cuenta?"
+msgstr "Don't have an account?"
+
+msgid "Guardar cambios"
+msgstr "Save changes"
+
+msgid "Perfil actualizado correctamente."
+msgstr "Profile updated successfully."
+
+msgid "¡Registro exitoso! Bienvenido/a."
+msgstr "Registration successful! Welcome."
+
+msgid "¡Bienvenido/a de vuelta!"
+msgstr "Welcome back!"
+
+msgid "Estudios Científicos"
+msgstr "Scientific Studies"
+
+msgid "Publicaciones e investigaciones sobre micología"
+msgstr "Publications and research on mycology"
+
+msgid "Ver proyectos"
+msgstr "View projects"
+
+msgid "Aún no hay estudios publicados."
+msgstr "No studies published yet."
+
+msgid "Proyectos de Investigación"
+msgstr "Research Projects"
+
+msgid "Ver proyecto"
+msgstr "View project"
+
+msgid "No hay proyectos disponibles."
+msgstr "No projects available."
+
+msgid "Resumen"
+msgstr "Abstract"
+
+msgid "Proyecto"
+msgstr "Project"
+
+msgid "Documento"
+msgstr "Document"
+
+msgid "Descargar PDF"
+msgstr "Download PDF"
+
+msgid "Proyectos"
+msgstr "Projects"
+
+msgid "Investigadores"
+msgstr "Researchers"
+
+msgid "Estudios del proyecto"
+msgstr "Project studies"
+
+msgid "Micelio, kits de cultivo y hongos cosechados"
+msgstr "Mycelium, growing kits and harvested mushrooms"
+
+msgid "Categorías"
+msgstr "Categories"
+
+msgid "Todos"
+msgstr "All"
+
+msgid "Buscar"
+msgstr "Search"
+
+msgid "Buscar productos..."
+msgstr "Search products..."
+
+msgid "Disponible"
+msgstr "Available"
+
+msgid "Agotado"
+msgstr "Sold out"
+
+msgid "Ver detalles"
+msgstr "View details"
+
+msgid "No se encontraron productos."
+msgstr "No products found."
+
+msgid "En stock"
+msgstr "In stock"
+
+msgid "disponibles"
+msgstr "available"
+
+msgid "Agregar al carrito"
+msgstr "Add to cart"
+
+msgid "El producto no está disponible"
+msgstr "Product is not available"
+
+msgid "El producto no está disponible."
+msgstr "Product is not available."
+
+msgid "Descripción"
+msgstr "Description"
+
+msgid "Carrito de compras"
+msgstr "Shopping cart"
+
+msgid "Producto"
+msgstr "Product"
+
+msgid "Cantidad"
+msgstr "Quantity"
+
+msgid "Precio"
+msgstr "Price"
+
+msgid "Subtotal"
+msgstr "Subtotal"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Seguir comprando"
+msgstr "Continue shopping"
+
+msgid "Proceder al pago"
+msgstr "Proceed to checkout"
+
+msgid "Tu carrito está vacío."
+msgstr "Your cart is empty."
+
+msgid "Ir a la tienda"
+msgstr "Go to shop"
+
+msgid "Finalizar compra"
+msgstr "Checkout"
+
+msgid "Datos de envío"
+msgstr "Shipping details"
+
+msgid "Dirección de envío"
+msgstr "Shipping address"
+
+msgid "Notas adicionales"
+msgstr "Additional notes"
+
+msgid "Confirmar orden"
+msgstr "Confirm order"
+
+msgid "Resumen del pedido"
+msgstr "Order summary"
+
+msgid "Verifica los datos ingresados."
+msgstr "Please verify the entered data."
+
+msgid "¡Orden realizada con éxito!"
+msgstr "Order placed successfully!"
+
+msgid "Producto agregado al carrito."
+msgstr "Product added to cart."
+
+msgid "Producto eliminado del carrito."
+msgstr "Product removed from cart."
+
+msgid "No hay suficiente stock disponible."
+msgstr "Not enough stock available."
+
+msgid "Orden"
+msgstr "Order"
+
+msgid "Productos"
+msgstr "Products"
+
+msgid "Estado"
+msgstr "Status"
+
+msgid "Fecha"
+msgstr "Date"
+
+msgid "Dirección"
+msgstr "Address"
+
+msgid "Notas"
+msgstr "Notes"
+
+msgid "Ver"
+msgstr "View"
+
+msgid "Aún no tienes órdenes."
+msgstr "You don't have any orders yet."
+
+msgid "Guías de Cultivo"
+msgstr "Cultivation Guides"
+
+msgid "Técnicas, métodos y procesos para el cultivo de hongos"
+msgstr "Techniques, methods and processes for mushroom cultivation"
+
+msgid "Principiante"
+msgstr "Beginner"
+
+msgid "Intermedio"
+msgstr "Intermediate"
+
+msgid "Avanzado"
+msgstr "Advanced"
+
+msgid "Leer guía"
+msgstr "Read guide"
+
+msgid "No hay guías disponibles."
+msgstr "No guides available."
+
+msgid "Autor"
+msgstr "Author"
+
+msgid "Publicado"
+msgstr "Published"
+
+msgid "Artículos y Publicaciones"
+msgstr "Articles and Publications"
+
+msgid "Blog científico sobre micología"
+msgstr "Scientific blog about mycology"
+
+msgid "Buscar artículos..."
+msgstr "Search articles..."
+
+msgid "Etiquetas"
+msgstr "Tags"
+
+msgid "Leer más"
+msgstr "Read more"
+
+msgid "No se encontraron artículos."
+msgstr "No articles found."
+
+msgid "Artículos relacionados"
+msgstr "Related articles"
+
+msgid "¿Tienes preguntas? Escríbenos"
+msgstr "Have questions? Write to us"
+
+msgid "Envíanos un mensaje"
+msgstr "Send us a message"
+
+msgid "Enviar mensaje"
+msgstr "Send message"
+
+msgid "Información de contacto"
+msgstr "Contact information"
+
+msgid "¡Mensaje enviado correctamente! Nos pondremos en contacto pronto."
+msgstr "Message sent successfully! We will get in touch soon."
+
+msgid "Lunes a Viernes, 9:00 - 18:00"
+msgstr "Monday to Friday, 9:00 - 18:00"
+
+msgid "Navegación"
+msgstr "Navigation"
+
+msgid "Recursos"
+msgstr "Resources"
+
+msgid "Nosotros"
+msgstr "About us"
+
+msgid "Investigación, cultivo y comercialización de hongos comestibles y medicinales. Ciencia y naturaleza al servicio de la salud."
+msgstr "Research, cultivation and commercialization of edible and medicinal mushrooms. Science and nature at the service of health."
+
+msgid "Todos los derechos reservados."
+msgstr "All rights reserved."
+
+msgid "Micogranja Seshi - Investigación, cultivo y venta de hongos comestibles y medicinales"
+msgstr "Micogranja Seshi - Research, cultivation and sale of edible and medicinal mushrooms"
+
+msgid "México"
+msgstr "Mexico"
+
+msgid "Español"
+msgstr "Spanish"
+
+msgid "English"
+msgstr "English"
+
+msgid "Correo electrónico"
+msgstr "Email"
+
+msgid "Nombre"
+msgstr "Name"
+
+msgid "Apellido"
+msgstr "Last name"
+
+msgid "Tipo de cuenta"
+msgstr "Account type"
+
+msgid "Usuario"
+msgstr "Username"
+
+msgid "Contraseña"
+msgstr "Password"
+
+msgid "Administrador"
+msgstr "Administrator"
+
+msgid "Investigador"
+msgstr "Researcher"
+
+msgid "Cliente"
+msgstr "Client"
+
+msgid "Biografía"
+msgstr "Biography"
+
+msgid "Institución"
+msgstr "Institution"
+
+msgid "Foto de perfil"
+msgstr "Profile photo"
+
+msgid "Teléfono"
+msgstr "Phone"
+
+msgid "Rol"
+msgstr "Role"

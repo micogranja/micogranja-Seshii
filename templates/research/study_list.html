@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Investigación" %} – Micogranja Seshi{% endblock %}
+
+{% block content %}
+<div class="page-header text-center">
+    <div class="container">
+        <h1>{% trans "Estudios Científicos" %}</h1>
+        <p class="lead">{% trans "Publicaciones e investigaciones sobre micología" %}</p>
+        <a href="{% url 'research:project_list' %}" class="btn btn-outline-light btn-sm mt-2">
+            <i class="bi bi-folder me-1"></i>{% trans "Ver proyectos" %}
+        </a>
+    </div>
+</div>
+
+<div class="container py-4">
+    {% if studies %}
+    <div class="row g-4">
+        {% for study in studies %}
+        <div class="col-md-4">
+            <div class="card h-100">
+                {% if study.image %}
+                <img src="{{ study.image.url }}" class="card-img-top" alt="{{ study.title }}">
+                {% else %}
+                <div class="img-placeholder"><i class="bi bi-journal-richtext"></i></div>
+                {% endif %}
+                <div class="card-body">
+                    <small class="text-muted"><i class="bi bi-person me-1"></i>{{ study.author }}</small>
+                    <h5 class="card-title mt-2">{{ study.title }}</h5>
+                    <p class="card-text text-muted small">{{ study.abstract|truncatewords:25 }}</p>
+                    {% if study.project %}
+                    <span class="badge bg-earth">{{ study.project.title }}</span>
+                    {% endif %}
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a href="{% url 'research:study_detail' study.slug %}" class="btn btn-primary btn-sm w-100">
+                        {% trans "Leer estudio" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% include "includes/pagination.html" %}
+    {% else %}
+    <div class="text-center py-5">
+        <i class="bi bi-journal-x display-1 text-muted"></i>
+        <p class="mt-3 text-muted">{% trans "Aún no hay estudios publicados." %}</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

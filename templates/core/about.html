@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Nosotros" %} – Micogranja Seshi{% endblock %}
+
+{% block content %}
+<div class="page-header text-center">
+    <div class="container">
+        <h1>{% trans "Sobre Nosotros" %}</h1>
+        <p class="lead">{% trans "Conoce nuestra historia y misión" %}</p>
+    </div>
+</div>
+
+<div class="container py-4">
+    <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+            <h2 class="section-title">Micogranja Seshi</h2>
+            <p class="mt-4">
+                {% trans "Somos una empresa dedicada a la investigación, cultivo y criadero de hongos comestibles y medicinales. Nuestro objetivo es conectar la ciencia con la naturaleza para ofrecer productos de la más alta calidad." %}
+            </p>
+            <p>
+                {% trans "Trabajamos de la mano con investigadores y académicos para difundir el conocimiento micológico y ofrecer soluciones innovadoras basadas en hongos." %}
+            </p>
+        </div>
+        <div class="col-lg-6 text-center">
+            <div class="img-placeholder rounded" style="min-height:300px; border-radius:1rem !important;">
+                <i class="bi bi-flower2" style="font-size:4rem;"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-5 text-center">
+        <div class="col-md-4">
+            <div class="feature-icon mx-auto"><i class="bi bi-eyeglasses"></i></div>
+            <h5>{% trans "Misión" %}</h5>
+            <p class="text-muted">{% trans "Investigar, cultivar y comercializar hongos de alta calidad, promoviendo el conocimiento científico y el respeto por la naturaleza." %}</p>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-icon mx-auto" style="background:var(--seshi-earth)"><i class="bi bi-star"></i></div>
+            <h5>{% trans "Visión" %}</h5>
+            <p class="text-muted">{% trans "Ser referentes en investigación micológica y producción sustentable de hongos en América Latina." %}</p>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-icon mx-auto" style="background:var(--seshi-green-dark)"><i class="bi bi-heart"></i></div>
+            <h5>{% trans "Valores" %}</h5>
+            <p class="text-muted">{% trans "Ciencia, sustentabilidad, calidad, innovación y responsabilidad social." %}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

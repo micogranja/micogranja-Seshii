@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ product.name }} – Micogranja Seshi{% endblock %}
+{% block meta_description %}{{ product.description|truncatewords:30 }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'shop:product_list' %}">{% trans "Tienda" %}</a></li>
+            {% if product.category %}
+            <li class="breadcrumb-item"><a href="{% url 'shop:product_list' %}?category={{ product.category.slug }}">{{ product.category.name }}</a></li>
+            {% endif %}
+            <li class="breadcrumb-item active">{{ product.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-5">
+        <div class="col-lg-6">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" class="img-fluid rounded" alt="{{ product.name }}">
+            {% else %}
+            <div class="img-placeholder rounded" style="min-height:350px; border-radius:1rem !important;">
+                <i class="bi bi-box-seam" style="font-size:4rem;"></i>
+            </div>
+            {% endif %}
+        </div>
+        <div class="col-lg-6">
+            {% if product.category %}
+            <span class="badge bg-earth mb-2">{{ product.category.name }}</span>
+            {% endif %}
+            <h1>{{ product.name }}</h1>
+            <p class="product-price fs-2">${{ product.price }}</p>
+
+            {% if product.is_available %}
+            <p class="text-success"><i class="bi bi-check-circle-fill me-1"></i>{% trans "En stock" %} ({{ product.stock }} {% trans "disponibles" %})</p>
+            <form method="post" action="{% url 'shop:add_to_cart' product.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="bi bi-cart-plus me-2"></i>{% trans "Agregar al carrito" %}
+                </button>
+            </form>
+            {% else %}
+            <p class="text-danger"><i class="bi bi-x-circle-fill me-1"></i>{% trans "El producto no está disponible" %}</p>
+            {% endif %}
+
+            <hr class="my-4">
+            <h5>{% trans "Descripción" %}</h5>
+            <div>{{ product.description|linebreaks }}</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ study.title }} – Micogranja Seshi{% endblock %}
+{% block meta_description %}{{ study.abstract|truncatewords:30 }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2">
+                <li class="breadcrumb-item"><a href="{% url 'research:study_list' %}" class="text-light">{% trans "Investigación" %}</a></li>
+                <li class="breadcrumb-item active text-light">{{ study.title|truncatewords:5 }}</li>
+            </ol>
+        </nav>
+        <h1>{{ study.title }}</h1>
+        <p class="mb-0">
+            <i class="bi bi-person me-1"></i>{{ study.author }}
+            <span class="mx-2">|</span>
+            <i class="bi bi-calendar me-1"></i>{{ study.created_at|date:"d/m/Y" }}
+        </p>
+    </div>
+</div>
+
+<div class="container py-4">
+    <div class="row">
+        <div class="col-lg-8">
+            {% if study.image %}
+            <img src="{{ study.image.url }}" class="img-fluid rounded mb-4" alt="{{ study.title }}">
+            {% endif %}
+            <div class="card p-4 mb-4">
+                <h4 class="text-primary">{% trans "Resumen" %}</h4>
+                <p class="lead">{{ study.abstract }}</p>
+            </div>
+            <div class="card p-4">
+                {{ study.content|linebreaks }}
+            </div>
+        </div>
+        <div class="col-lg-4">
+            {% if study.project %}
+            <div class="card p-3 mb-3">
+                <h6 class="text-primary"><i class="bi bi-folder me-2"></i>{% trans "Proyecto" %}</h6>
+                <a href="{% url 'research:project_detail' study.project.slug %}">{{ study.project.title }}</a>
+            </div>
+            {% endif %}
+            {% if study.document %}
+            <div class="card p-3 mb-3">
+                <h6 class="text-primary"><i class="bi bi-file-pdf me-2"></i>{% trans "Documento" %}</h6>
+                <a href="{{ study.document.url }}" class="btn btn-outline-primary btn-sm w-100" download>
+                    <i class="bi bi-download me-1"></i>{% trans "Descargar PDF" %}
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

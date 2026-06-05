@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}Micogranja Seshi – {% trans "Inicio" %}{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3">Micogranja Seshi</h1>
+        <p class="lead col-lg-8 mx-auto mb-4">
+            {% trans "Investigación, cultivo y comercialización de hongos comestibles y medicinales. Ciencia y naturaleza al servicio de tu bienestar." %}
+        </p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="{% url 'research:study_list' %}" class="btn btn-light btn-lg px-4">
+                <i class="bi bi-search me-2"></i>{% trans "Explorar investigación" %}
+            </a>
+            <a href="{% url 'shop:product_list' %}" class="btn btn-outline-light btn-lg px-4">
+                <i class="bi bi-shop me-2"></i>{% trans "Ver tienda" %}
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Quick access -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-md-3">
+                <div class="feature-icon mx-auto"><i class="bi bi-search"></i></div>
+                <h5>{% trans "Investigación" %}</h5>
+                <p class="text-muted small">{% trans "Estudios científicos sobre micología." %}</p>
+                <a href="{% url 'research:study_list' %}" class="btn btn-outline-primary btn-sm">{% trans "Ver más" %}</a>
+            </div>
+            <div class="col-md-3">
+                <div class="feature-icon mx-auto" style="background:var(--seshi-earth)"><i class="bi bi-shop"></i></div>
+                <h5>{% trans "Tienda" %}</h5>
+                <p class="text-muted small">{% trans "Micelio, kits de cultivo y hongos cosechados." %}</p>
+                <a href="{% url 'shop:product_list' %}" class="btn btn-outline-primary btn-sm">{% trans "Comprar" %}</a>
+            </div>
+            <div class="col-md-3">
+                <div class="feature-icon mx-auto" style="background:var(--seshi-green-dark)"><i class="bi bi-tree"></i></div>
+                <h5>{% trans "Cultivo" %}</h5>
+                <p class="text-muted small">{% trans "Guías técnicas y métodos de cultivo." %}</p>
+                <a href="{% url 'cultivation:guide_list' %}" class="btn btn-outline-primary btn-sm">{% trans "Aprender" %}</a>
+            </div>
+            <div class="col-md-3">
+                <div class="feature-icon mx-auto" style="background:#5e548e"><i class="bi bi-journal-text"></i></div>
+                <h5>{% trans "Artículos" %}</h5>
+                <p class="text-muted small">{% trans "Blog científico y publicaciones." %}</p>
+                <a href="{% url 'blog:article_list' %}" class="btn btn-outline-primary btn-sm">{% trans "Leer" %}</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Latest studies -->
+{% if latest_studies %}
+<section class="py-5 bg-white">
+    <div class="container">
+        <h2 class="section-title mb-4">{% trans "Últimas investigaciones" %}</h2>
+        <div class="row g-4">
+            {% for study in latest_studies %}
+            <div class="col-md-4">
+                <div class="card h-100">
+                    {% if study.image %}
+                    <img src="{{ study.image.url }}" class="card-img-top" alt="{{ study.title }}">
+                    {% else %}
+                    <div class="img-placeholder"><i class="bi bi-journal-richtext"></i></div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ study.title }}</h5>
+                        <p class="card-text text-muted small">{{ study.abstract|truncatewords:25 }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a href="{% url 'research:study_detail' study.slug %}" class="btn btn-primary btn-sm w-100">
+                            {% trans "Leer estudio" %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Featured products -->
+{% if featured_products %}
+<section class="py-5">
+    <div class="container">
+        <h2 class="section-title mb-4">{% trans "Productos destacados" %}</h2>
+        <div class="row g-4">
+            {% for product in featured_products %}
+            <div class="col-md-3">
+                <div class="card h-100">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                    {% else %}
+                    <div class="img-placeholder"><i class="bi bi-box-seam"></i></div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h6 class="card-title">{{ product.name }}</h6>
+                        <p class="product-price">${{ product.price }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a href="{% url 'shop:product_detail' product.slug %}" class="btn btn-primary btn-sm w-100">
+                            {% trans "Ver producto" %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Latest articles -->
+{% if latest_articles %}
+<section class="py-5 bg-white">
+    <div class="container">
+        <h2 class="section-title mb-4">{% trans "Últimos artículos" %}</h2>
+        <div class="row g-4">
+            {% for article in latest_articles %}
+            <div class="col-md-4">
+                <div class="card h-100">
+                    {% if article.image %}
+                    <img src="{{ article.image.url }}" class="card-img-top" alt="{{ article.title }}">
+                    {% else %}
+                    <div class="img-placeholder"><i class="bi bi-file-earmark-text"></i></div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ article.title }}</h5>
+                        <p class="card-text text-muted small">{{ article.excerpt|truncatewords:20 }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a href="{% url 'blog:article_detail' article.slug %}" class="btn btn-outline-primary btn-sm w-100">
+                            {% trans "Leer artículo" %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

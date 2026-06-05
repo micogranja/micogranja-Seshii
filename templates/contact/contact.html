@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load i18n crispy_forms_tags %}
+
+{% block title %}{% trans "Contacto" %} – Micogranja Seshi{% endblock %}
+
+{% block content %}
+<div class="page-header text-center">
+    <div class="container">
+        <h1>{% trans "Contacto" %}</h1>
+        <p class="lead">{% trans "¿Tienes preguntas? Escríbenos" %}</p>
+    </div>
+</div>
+
+<div class="container py-4">
+    <div class="row g-5">
+        <div class="col-lg-7">
+            <div class="card p-4">
+                <h5 class="mb-3">{% trans "Envíanos un mensaje" %}</h5>
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <button type="submit" class="btn btn-primary mt-3">
+                        <i class="bi bi-send me-2"></i>{% trans "Enviar mensaje" %}
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card p-4 mb-3">
+                <h5 class="mb-3">{% trans "Información de contacto" %}</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-3">
+                        <i class="bi bi-envelope text-primary me-2 fs-5"></i>
+                        <span>contacto@micogranjas-eshi.com</span>
+                    </li>
+                    <li class="mb-3">
+                        <i class="bi bi-telephone text-primary me-2 fs-5"></i>
+                        <span>+52 (xxx) xxx-xxxx</span>
+                    </li>
+                    <li class="mb-3">
+                        <i class="bi bi-geo-alt text-primary me-2 fs-5"></i>
+                        <span>{% trans "México" %}</span>
+                    </li>
+                    <li class="mb-3">
+                        <i class="bi bi-clock text-primary me-2 fs-5"></i>
+                        <span>{% trans "Lunes a Viernes, 9:00 - 18:00" %}</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

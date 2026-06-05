@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Orden" %} #{{ order.pk }} – Micogranja Seshi{% endblock %}
+
+{% block content %}
+<div class="page-header text-center">
+    <div class="container">
+        <h1>{% trans "Orden" %} #{{ order.pk }}</h1>
+    </div>
+</div>
+
+<div class="container py-4">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card p-4">
+                <h5>{% trans "Productos" %}</h5>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>{% trans "Producto" %}</th>
+                                <th class="text-center">{% trans "Cantidad" %}</th>
+                                <th class="text-end">{% trans "Precio" %}</th>
+                                <th class="text-end">{% trans "Subtotal" %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in order.items.all %}
+                            <tr>
+                                <td>{{ item.product.name }}</td>
+                                <td class="text-center">{{ item.quantity }}</td>
+                                <td class="text-end">${{ item.price }}</td>
+                                <td class="text-end">${{ item.subtotal }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3" class="text-end fw-bold">{% trans "Total" %}:</td>
+                                <td class="text-end fw-bold fs-5">${{ order.total }}</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card p-4">
+                <h6>{% trans "Estado" %}</h6>
+                <span class="badge bg-green mb-3">{{ order.get_status_display }}</span>
+                <h6>{% trans "Fecha" %}</h6>
+                <p>{{ order.created_at|date:"d/m/Y H:i" }}</p>
+                <h6>{% trans "Dirección" %}</h6>
+                <p>{{ order.address }}</p>
+                {% if order.notes %}
+                <h6>{% trans "Notas" %}</h6>
+                <p>{{ order.notes }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

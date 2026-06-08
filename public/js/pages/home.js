@@ -33,20 +33,37 @@ function articleCard(a) {
 }
 
 export async function render() {
-    const [studies, products, articles] = await Promise.all([
+    const [studies, products, articles, carouselImages] = await Promise.all([
         api.get('/research/studies?limit=3').catch(() => []),
         api.get('/shop/products?featured=1&limit=4').catch(() => []),
         api.get('/blog/articles?limit=3').catch(() => []),
+        api.get('/carousel').catch(() => []),
     ]);
 
+    const slides = carouselImages.length ? carouselImages : [
+        { url: '' }, { url: '' }, { url: '' }
+    ];
+
     return `
-    <section class="hero-section text-center">
-        <div class="container">
-            <h1 class="display-4 fw-bold mb-3">${t('home.hero.title')}</h1>
-            <p class="lead col-lg-8 mx-auto mb-4">${t('home.hero.sub')}</p>
-            <div class="d-flex gap-3 justify-content-center flex-wrap">
-                <a href="#/research" class="btn btn-light btn-lg px-4"><i class="bi bi-search me-2"></i>${t('home.hero.research')}</a>
-                <a href="#/shop" class="btn btn-outline-light btn-lg px-4"><i class="bi bi-shop me-2"></i>${t('home.hero.shop')}</a>
+    <section class="hero-carousel-section position-relative">
+        <!-- Carousel background -->
+        <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+            <div class="carousel-inner">
+                ${slides.map((img, i) => `<div class="carousel-item${i === 0 ? ' active' : ''}">
+                    <div class="hero-slide" style="background-image:url('${img.url}')"></div>
+                </div>`).join('')}
+            </div>
+        </div>
+        <!-- Content overlay -->
+        <div class="hero-overlay text-center text-white">
+            <div class="container">
+                <img src="/img/logo.png" alt="Seshii" class="mb-4 rounded-circle shadow-lg" style="max-height:260px; border: 6px solid #d4a03c; padding: 5px; background: #fff; position:relative; z-index:2;">
+                <h1 class="display-4 fw-bold mb-3">${t('home.hero.title')}</h1>
+                <p class="lead col-lg-8 mx-auto mb-4">${t('home.hero.sub')}</p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="#/research" class="btn btn-light btn-lg px-4"><i class="bi bi-search me-2"></i>${t('home.hero.research')}</a>
+                    <a href="#/shop" class="btn btn-outline-light btn-lg px-4"><i class="bi bi-shop me-2"></i>${t('home.hero.shop')}</a>
+                </div>
             </div>
         </div>
     </section>
@@ -59,4 +76,9 @@ export async function render() {
     ${studies.length ? `<section class="py-5 bg-white"><div class="container"><h2 class="section-title mb-4">${t('home.latest_studies')}</h2><div class="row g-4">${studies.map(studyCard).join('')}</div></div></section>` : ''}
     ${products.length ? `<section class="py-5"><div class="container"><h2 class="section-title mb-4">${t('home.featured_products')}</h2><div class="row g-4">${products.map(productCard).join('')}</div></div></section>` : ''}
     ${articles.length ? `<section class="py-5 bg-white"><div class="container"><h2 class="section-title mb-4">${t('home.latest_articles')}</h2><div class="row g-4">${articles.map(articleCard).join('')}</div></div></section>` : ''}`;
+}
+
+export function init() {
+    const el = document.getElementById('heroCarousel');
+    if (el) new bootstrap.Carousel(el, { interval: 4000, ride: 'carousel' });
 }

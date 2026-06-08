@@ -19,6 +19,7 @@ app.use('/api/research', require('./routes/research'));
 app.use('/api/cultivation', require('./routes/cultivation'));
 app.use('/api/blog', require('./routes/blog'));
 app.use('/api/contact', require('./routes/contact'));
+app.use('/api/carousel', require('./routes/carousel'));
 
 // ── SPA fallback ───────────────────────────────────────────
 app.get('*', (req, res) => {

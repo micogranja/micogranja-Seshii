@@ -15,7 +15,10 @@ function wrapDb(rawDb) {
         prepare(sql) {
             return {
                 run(...params) {
-                    rawDb.run(sql, params.flat());
+                    const stmt = rawDb.prepare(sql);
+                    stmt.bind(params.flat());
+                    stmt.step();
+                    stmt.free();
                     save();
                     return { changes: rawDb.getRowsModified(), lastInsertRowid: getLastId(rawDb) };
                 },

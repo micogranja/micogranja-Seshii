@@ -1,7 +1,7 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const { getDb } = require('../config/database');
-const { authRequired, generateToken } = require('../middleware/auth');
+const { authRequired, adminRequired, generateToken } = require('../middleware/auth');
 const multer = require('multer');
 const path = require('path');
 
@@ -29,20 +29,29 @@ router.post('/register', (req, res) => {
         return res.status(400).json({ error: 'La contraseña debe tener al menos 8 caracteres.' });
     }
     const db = getDb();
-    const exists = db.prepare('SELECT id FROM users WHERE username = ? OR email = ?').get(username, email);
-    if (exists) {
-        return res.status(400).json({ error: 'El usuario o correo ya existe.' });
+    const existsUser = db.prepare('SELECT id FROM users WHERE username = ?').get(username);
+    if (existsUser) {
+        return res.status(400).json({ error: 'El nombre de usuario ya está en uso.' });
+    }
+    const existsEmail = db.prepare('SELECT id FROM users WHERE email = ?').get(email.toLowerCase());
+    if (existsEmail) {
+        return res.status(400).json({ error: 'El correo electrónico ya está registrado.' });
     }
     const validRoles = ['client', 'researcher'];
     const userRole = validRoles.includes(role) ? role : 'client';
     const hash = bcrypt.hashSync(password, 10);
-    const result = db.prepare(
-        'INSERT INTO users (username, email, password_hash, first_name, last_name, role) VALUES (?, ?, ?, ?, ?, ?)'
-    ).run(username, email.toLowerCase(), hash, first_name || '', last_name || '', userRole);
+    try {
+        db.prepare(
+            'INSERT INTO users (username, email, password_hash, first_name, last_name, role) VALUES (?, ?, ?, ?, ?, ?)'
+        ).run(username, email.toLowerCase(), hash, first_name || '', last_name || '', userRole);
 
-    const user = db.prepare('SELECT id, username, email, first_name, last_name, role FROM users WHERE id = ?').get(result.lastInsertRowid);
-    const token = generateToken(user);
-    res.status(201).json({ token, user });
+        const user = db.prepare('SELECT id, username, email, first_name, last_name, role FROM users WHERE username = ?').get(username);
+        const token = generateToken(user);
+        res.status(201).json({ token, user });
+    } catch (err) {
+        console.error('Register error:', err);
+        res.status(500).json({ error: 'Error al crear la cuenta. Intenta de nuevo.' });
+    }
 });
 
 // POST /api/auth/login
@@ -97,6 +106,28 @@ router.put('/profile', authRequired, upload.single('avatar'), (req, res) => {
 
     const user = db.prepare('SELECT id, username, email, first_name, last_name, role, bio, institution, phone, avatar FROM users WHERE id = ?').get(req.user.id);
     res.json(user);
+});
+
+// GET /api/auth/users (admin only)
+router.get('/users', adminRequired, (req, res) => {
+    const db = getDb();
+    const users = db.prepare('SELECT id, username, email, first_name, last_name, role, created_at FROM users').all();
+    res.json(users);
+});
+
+// DELETE /api/auth/users/:id (admin only)
+router.delete('/users/:id', adminRequired, (req, res) => {
+    const id = parseInt(req.params.id);
+    if (id === req.user.id) {
+        return res.status(400).json({ error: 'No puedes eliminar tu propia cuenta.' });
+    }
+    const db = getDb();
+    const user = db.prepare('SELECT id, username FROM users WHERE id = ?').get(id);
+    if (!user) {
+        return res.status(404).json({ error: 'Usuario no encontrado.' });
+    }
+    db.prepare('DELETE FROM users WHERE id = ?').run(id);
+    res.json({ message: `Usuario "${user.username}" eliminado correctamente.` });
 });
 
 module.exports = router;

@@ -1,24 +1,25 @@
 /* ============================================================
    Micogranja Seshi – Main Stylesheet
-   Estilo: formal, elegante, moderno, inspirado en ciencia/naturaleza
+   Estilo: profesional, elegante, cálido – ciencia y naturaleza
    ============================================================ */
 
 :root {
-    --seshi-green-dark:  #2d5016;
-    --seshi-green:       #3a7d44;
-    --seshi-green-light: #69b578;
-    --seshi-earth:       #8b6914;
-    --seshi-earth-light: #c9a96e;
-    --seshi-cream:       #f5f1e8;
+    --seshi-green-dark:  #1b4332;
+    --seshi-green:       #2d6a4f;
+    --seshi-green-light: #52b788;
+    --seshi-accent:      #d4a03c;
+    --seshi-accent-light:#f0d78c;
+    --seshi-cream:       #f3ede2;
     --seshi-white:       #ffffff;
-    --seshi-gray:        #6c757d;
-    --seshi-dark:        #1a1a2e;
+    --seshi-gray:        #5a6c7d;
+    --seshi-dark:        #1c2331;
+    --seshi-earth:       #8b6914;
     --font-heading:      'Playfair Display', Georgia, serif;
     --font-body:         'Inter', -apple-system, sans-serif;
 }
 
 /* Bootstrap overrides */
-.bg-primary   { background-color: var(--seshi-green-dark) !important; }
+.bg-primary   { background-color: var(--seshi-dark) !important; }
 .btn-primary  { background-color: var(--seshi-green); border-color: var(--seshi-green); }
 .btn-primary:hover { background-color: var(--seshi-green-dark); border-color: var(--seshi-green-dark); }
 .btn-outline-primary { color: var(--seshi-green); border-color: var(--seshi-green); }
@@ -38,30 +39,51 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Navbar */
-.navbar { box-shadow: 0 2px 12px rgba(0,0,0,.15); }
+.navbar { box-shadow: 0 2px 16px rgba(0,0,0,.12); }
 .navbar-brand { font-family: var(--font-heading); font-size: 1.3rem; }
 .navbar .nav-link { font-weight: 500; letter-spacing: .02em; transition: opacity .2s; }
 .navbar .nav-link:hover { opacity: .85; }
 
 /* Hero */
 .hero-section {
-    background: linear-gradient(135deg, var(--seshi-green-dark) 0%, var(--seshi-green) 50%, var(--seshi-green-light) 100%);
+    background: linear-gradient(135deg, var(--seshi-green-dark) 0%, var(--seshi-green) 60%, var(--seshi-green-light) 100%);
     color: #fff; padding: 5rem 0; position: relative; overflow: hidden;
 }
 .hero-section::after {
     content: ''; position: absolute; top:0;right:0;bottom:0;left:0;
-    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
 .hero-section .container { position: relative; z-index: 1; }
+
+/* Hero Carousel */
+.hero-carousel-section { position: relative; overflow: hidden; }
+.hero-carousel-section #heroCarousel {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 0;
+}
+.hero-carousel-section .carousel-inner { height: 100%; }
+.hero-carousel-section .carousel-item { height: 100%; }
+.hero-slide {
+    height: 100%; width: 100%;
+    background-size: cover; background-position: center;
+    position: relative;
+}
+.hero-slide::after {
+    content: ''; position: absolute; top:0; left:0; right:0; bottom:0;
+    background: rgba(27, 67, 50, 0.45);
+}
+.hero-overlay {
+    position: relative; z-index: 2;
+    padding: 5rem 0;
+}
 
 /* Cards */
 .card {
     border: none; border-radius: .75rem;
-    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
     transition: transform .2s, box-shadow .2s;
     background: #fff;
 }
-.card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+.card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.10); }
 .card-img-top { border-radius: .75rem .75rem 0 0; height: 220px; object-fit: cover; }
 
 /* Section headers */
@@ -71,7 +93,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 .section-title::after {
     content: ''; position: absolute; bottom: -8px; left: 0;
-    width: 60px; height: 3px; background: var(--seshi-earth); border-radius: 2px;
+    width: 60px; height: 3px; background: var(--seshi-accent); border-radius: 2px;
 }
 
 /* Page header */
@@ -84,11 +106,11 @@ h1, h2, h3, h4, h5, h6 {
 .feature-icon {
     width: 64px; height: 64px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.5rem; background: var(--seshi-green-light); color: #fff; margin-bottom: 1rem;
+    font-size: 1.5rem; background: var(--seshi-green); color: #fff; margin-bottom: 1rem;
 }
 
 /* Badges */
-.badge.bg-earth { background-color: var(--seshi-earth) !important; }
+.badge.bg-earth { background-color: var(--seshi-accent) !important; color: #1c2331 !important; }
 .badge.bg-green { background-color: var(--seshi-green) !important; }
 
 /* Footer */
@@ -97,12 +119,12 @@ footer a:hover { color: var(--seshi-green-light) !important; }
 
 /* Utilities */
 .bg-cream { background-color: var(--seshi-cream); }
-.text-earth { color: var(--seshi-earth); }
+.text-earth { color: var(--seshi-accent); }
 
 /* Forms */
 .form-control:focus, .form-select:focus {
     border-color: var(--seshi-green);
-    box-shadow: 0 0 0 .2rem rgba(58,125,68,.25);
+    box-shadow: 0 0 0 .2rem rgba(45,106,79,.2);
 }
 
 /* Pagination */
@@ -113,13 +135,13 @@ footer a:hover { color: var(--seshi-green-light) !important; }
 .product-price { font-size: 1.3rem; font-weight: 700; color: var(--seshi-green-dark); }
 
 /* Difficulty badges */
-.difficulty-beginner     { background-color: var(--seshi-green-light) !important; }
-.difficulty-intermediate { background-color: var(--seshi-earth) !important; }
-.difficulty-advanced     { background-color: #c0392b !important; }
+.difficulty-beginner     { background-color: var(--seshi-green-light) !important; color:#fff !important; }
+.difficulty-intermediate { background-color: var(--seshi-accent) !important; color:#1c2331 !important; }
+.difficulty-advanced     { background-color: #e74c3c !important; color:#fff !important; }
 
 /* Image placeholders */
 .img-placeholder {
-    background: linear-gradient(135deg, var(--seshi-green-light), var(--seshi-green));
+    background: linear-gradient(135deg, var(--seshi-green), var(--seshi-green-light));
     color: #fff; display: flex; align-items: center; justify-content: center;
     font-size: 2.5rem; min-height: 220px; border-radius: .75rem .75rem 0 0;
 }
@@ -131,8 +153,8 @@ footer a:hover { color: var(--seshi-green-light) !important; }
 }
 
 /* Toast success/error */
-.toast-success { background-color: #d4edda; color: #155724; }
-.toast-error   { background-color: #f8d7da; color: #721c24; }
+.toast-success { background-color: #d1fae5; color: #064e3b; }
+.toast-error   { background-color: #fee2e2; color: #991b1b; }
 
 @media (max-width: 768px) {
     .hero-section { padding: 3rem 0; }

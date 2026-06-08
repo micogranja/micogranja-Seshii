@@ -18,7 +18,11 @@ export function init(action) {
                 const cart = window.seshiApp.getCart().filter(i => i.product_id !== id);
                 window.seshiApp.setCart(cart);
                 window.seshiApp.showToast(t('cart.removed'));
-                location.hash = '#/cart';
+                const app = document.getElementById('app');
+                if (app) {
+                    app.innerHTML = renderCart();
+                    init('cart');
+                }
             });
         });
     }
